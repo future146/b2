@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة البلوت</title>
+    <link rel="stylesheet" href="baloot.css">
+</head>
+<body>
+    <div class="container">
+        <div id="homeScreen" class="screen active">
+            <div class="header">
+                <h1>🎴 حاسبة البلوت</h1>
+                <p class="subtitle">اختر نوع اللعب</p>
+            </div>
+            <div class="game-type-buttons">
+                <button class="game-type-btn sun-btn" onclick="selectGameType('sun')">
+                    <span class="icon">☀️</span>
+                    <span class="text">صن</span>
+                </button>
+                <button class="game-type-btn hokm-btn" onclick="selectGameType('hokm')">
+                    <span class="icon">👑</span>
+                    <span class="text">حكم</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="calculatorScreen" class="screen">
+            <div class="header-small">
+                <button class="back-btn" onclick="goBack()">← رجوع</button>
+                <h2 id="gameTypeTitle"></h2>
+            </div>
+
+            <div class="cards-section">
+                <h3>اختر الأوراق</h3>
+                <div id="cardsContainer" class="cards-grid"></div>
+            </div>
+
+            <div class="projects-section">
+                <div class="warning-box">
+                    <span class="warning-icon">⚠️</span>
+                    <span>الذي يحسب الورق هو الذي معه مشاريع فقط</span>
+                </div>
+                <h3>المشاريع</h3>
+                <div id="projectsContainer" class="projects-grid"></div>
+            </div>
+
+            <div class="kabout-section">
+                <label class="kabout-checkbox">
+                    <input type="checkbox" id="kaboutCheckbox" onchange="calculateResult()">
+                    <span class="checkmark"></span>
+                    <span class="label-text">كبوت (جميع الورق مع الفريق الفائز)</span>
+                </label>
+            </div>
+
+            <div id="resultSection" class="result-section">
+                <div class="result-card">
+                    <div class="result-item">
+                        <span class="result-label">قيمة الورق قبل الحسبة:</span>
+                        <span class="result-value" id="rawCardValue">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">قيمة الورق بعد الحسبة:</span>
+                        <span class="result-value" id="cardValue">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">قيمة المشاريع:</span>
+                        <span class="result-value" id="projectValue">0</span>
+                    </div>
+                    <div class="result-item final-result">
+                        <span class="result-label">الناتج النهائي:</span>
+                        <span class="result-value" id="finalResult">0</span>
+                    </div>
+                </div>
+                <button class="reset-btn" onclick="resetCalculator()">🔄 إعادة ضبط</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="baloot.js"></script>
+</body>
+</html>
